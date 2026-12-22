@@ -28,12 +28,12 @@
         </div>
         <h1>홈페이지 진료실</h1>
         <p class="lead">
-          안녕하세요. 병원, 기업, 와인 브랜드 홈페이지를 만들고 운영합니다. 반복 업무에는 AI를 쓰고 결과는 직접
-          검수해요. 무엇이 궁금하세요?
+          안녕하세요. 병원, 기업, 와인 브랜드 홈페이지를 만들고 운영해요. 반복되는 일은 AI에 맡기고, 나온 결과는 제가
+          다시 확인합니다. 무엇부터 보여드릴까요?
         </p>
         <nav class="chips" id="chips" aria-label="질문으로 이동">
           <a href="#contact" data-id="summary">30초로 요약해 주세요</a><a href="#clinic">아픈 홈페이지를 고쳐볼래요</a
-          ><a href="#ai">AI를 어떻게 활용하나요?</a><a href="#cases">작업 사례를 보여주세요</a
+          ><a href="#ai">AI는 어떻게 쓰세요?</a><a href="#cases">작업 사례를 보여주세요</a
           ><a href="#about">어떤 일을 하세요?</a><a href="#contact">경력과 연락처가 궁금해요</a>
         </nav>
         <form class="ask" id="form">
@@ -56,7 +56,7 @@
             </svg>
           </button>
         </form>
-        <small>메뉴를 안내하는 질문지입니다. 실제 AI가 답하지는 않습니다.</small>
+        <small>정해진 답으로 메뉴를 안내합니다. 실제 AI가 답하지는 않습니다.</small>
         <div class="log" id="log" role="region" aria-label="답변"></div>
         <span class="sr" id="say" role="status"></span>
       </div>
@@ -165,19 +165,22 @@
           </div>
           <div class="rx">
             <h2 id="rx-t">아픈 홈페이지를 고쳐보세요</h2>
-            <p>연습용 가상 병원에 증상이 네 개 있습니다. 처방을 누르고 화면, 검진표, 코드의 변화를 확인하세요.</p>
+            <p>
+              연습용으로 만든 가상 병원이고, 증상은 네 가지입니다. 처방을 누르면 화면과 검진표가 바뀌고 고친 코드가
+              열립니다.
+            </p>
             <ul>
               <li data-f="img">
                 <div>
                   <div>
                     <h3>사진이 늦게 뜬다</h3>
-                    <p>큰 원본 사진을 그대로 불러옵니다.</p>
+                    <p>원본 사진을 줄이지 않고 그대로 올렸습니다.</p>
                   </div>
                   <button type="button" id="b-img" aria-pressed="false" aria-label="사진이 늦게 뜬다 처방">처방</button>
                 </div>
                 <div class="code">
                   <div>
-                    <p class="term">이미지 로딩 개선. LCP와 관련된 실무 예시</p>
+                    <p class="term">이미지 로딩(LCP)을 개선할 때 쓰는 실무 예시</p>
                     <pre><del>&lt;img src="clinic.jpg"&gt;</del>
 <ins>&lt;img src="clinic.webp" width="640" height="352"
   fetchpriority="high" alt="새봄의원 건물"&gt;</ins></pre>
@@ -188,7 +191,7 @@
                 <div>
                   <div>
                     <h3>화면이 자꾸 밀린다</h3>
-                    <p>늦게 뜬 공지가 아래 내용을 밀어냅니다.</p>
+                    <p>공지가 뒤늦게 뜨면서 아래 내용을 밀어냅니다.</p>
                   </div>
                   <button type="button" id="b-shift" aria-pressed="false" aria-label="화면이 자꾸 밀린다 처방">
                     처방
@@ -196,7 +199,7 @@
                 </div>
                 <div class="code">
                   <div>
-                    <p class="term">레이아웃 안정화. CLS와 관련된 실무 예시</p>
+                    <p class="term">레이아웃 밀림(CLS)을 막을 때 쓰는 실무 예시</p>
                     <pre><del>.notice { height: auto; }</del>
 <ins>.notice { min-height: 50px; }</ins></pre>
                   </div>
@@ -206,7 +209,7 @@
                 <div>
                   <div>
                     <h3>휴대폰에서 잘린다</h3>
-                    <p>너비가 고정되어 오른쪽이 보이지 않습니다.</p>
+                    <p>너비를 500px로 고정해 오른쪽이 안 보입니다.</p>
                   </div>
                   <button type="button" id="b-mob" aria-pressed="false" aria-label="휴대폰에서 잘린다 처방">
                     처방
@@ -214,7 +217,7 @@
                 </div>
                 <div class="code">
                   <div>
-                    <p class="term">고정 너비. 이 화면에 적용된 코드</p>
+                    <p class="term">고정 너비. 이 화면에 실제로 쓴 코드</p>
                     <pre><del>.site { width: 500px; }</del>
 <ins>.site { width: 100%; }</ins></pre>
                   </div>
@@ -224,13 +227,13 @@
                 <div>
                   <div>
                     <h3>글자가 흐리다</h3>
-                    <p>배경과 색이 비슷해 읽기 어렵습니다.</p>
+                    <p>글자색이 배경과 비슷해 잘 안 읽힙니다.</p>
                   </div>
                   <button type="button" id="b-con" aria-pressed="false" aria-label="글자가 흐리다 처방">처방</button>
                 </div>
                 <div class="code">
                   <div>
-                    <p class="term">글자 명암비. AA 기준은 4.5:1 이상, 이 화면에 적용된 코드</p>
+                    <p class="term">글자 명암비. AA 기준은 4.5:1 이상. 이 화면에 실제로 쓴 코드</p>
                     <pre><del>.txt { color: #cbd5d7; }</del>
 <ins>.txt { color: #0b2c34; }</ins></pre>
                   </div>
@@ -249,12 +252,12 @@
         <div class="band who">
           <div>
             <h2 id="about-t">실제로도 이런 일을 합니다</h2>
-            <p>반복 업무에는 AI를 활용합니다. 작업 기준과 최종 품질은 직접 관리합니다.</p>
+            <p>반복되는 일은 AI로 줄입니다. 기준을 세우고 마지막에 확인하는 건 제 몫입니다.</p>
           </div>
           <ul>
-            <li><b>제작</b>병원, 기업, 와인 브랜드의 반응형 홈페이지를 퍼블리싱합니다.</li>
-            <li><b>운영</b>병원 홈페이지의 CMS를 관리하고 메인 리뉴얼과 페이지 추가를 맡습니다.</li>
-            <li><b>점검</b>시맨틱 마크업, 키보드 조작, 브라우저별 화면을 확인합니다.</li>
+            <li><b>제작</b>병원, 기업, 와인 브랜드의 반응형 홈페이지를 만듭니다.</li>
+            <li><b>운영</b>병원 홈페이지 CMS를 관리하면서 메인을 리뉴얼하고 페이지를 추가합니다.</li>
+            <li><b>점검</b>시맨틱 마크업과 키보드 조작을 점검하고, 브라우저마다 화면을 확인합니다.</li>
             <li><b>앱 화면</b>메신저 앱의 메시지 창과 업무 화면을 유지보수합니다.</li>
           </ul>
         </div>
@@ -265,14 +268,14 @@
           <h2>진료 기록</h2>
           <div class="chart">
             <article>
-              <h3>AI를 활용한 병원 홈페이지 제작 준비</h3>
+              <h3>AI로 하는 병원 홈페이지 제작 준비</h3>
               <dl>
                 <dt>증상</dt>
-                <dd>병원마다 분석, 문구 작성, 가격표 입력을 되풀이함</dd>
+                <dd>병원마다 분석하고, 문구를 쓰고, 가격표를 입력하는 일이 반복됐습니다.</dd>
                 <dt>처방</dt>
-                <dd>작업별 AI 스킬 제작</dd>
+                <dd>작업마다 AI 스킬을 만들었습니다.</dd>
                 <dt>경과</dt>
-                <dd>세 가지 작업을 정해둔 기준에 맞춰 처리<br /><a href="#ai">AI와 일하는 방식 보기</a></dd>
+                <dd>세 가지 일을 정해둔 기준대로 처리합니다.<br /><a href="#ai">AI와 일하는 방식 보기</a></dd>
               </dl>
             </article>
             <article>
@@ -283,11 +286,11 @@
               </h3>
               <dl>
                 <dt>증상</dt>
-                <dd>병원 홈페이지마다 비슷한 구조를 되풀이해 만듦</dd>
+                <dd>병원 홈페이지마다 비슷한 구조를 다시 만들었습니다.</dd>
                 <dt>처방</dt>
-                <dd>공통 구조와 스킨별 차이를 나눠 Gulp 템플릿으로 구성</dd>
+                <dd>공통 구조와 스킨마다 다른 부분을 나눠 Gulp 템플릿으로 만들었습니다.</dd>
                 <dt>경과</dt>
-                <dd>스킨 8개를 한 환경에서 확인</dd>
+                <dd>스킨 8개를 한 환경에서 확인합니다.</dd>
               </dl>
             </article>
             <article>
@@ -298,11 +301,11 @@
               </h3>
               <dl>
                 <dt>증상</dt>
-                <dd>반응형 화면을 캡처한 뒤 눈으로 비교함</dd>
+                <dd>반응형 화면을 캡처해 놓고 눈으로 비교했습니다.</dd>
                 <dt>처방</dt>
-                <dd>기준 이미지와 현재 화면을 비교하는 CLI 도구 제작</dd>
+                <dd>기준 이미지와 지금 화면을 비교하는 CLI 도구를 만들었습니다.</dd>
                 <dt>경과</dt>
-                <dd>달라진 부분을 같은 방법으로 다시 확인하고 기록</dd>
+                <dd>달라진 곳을 같은 방법으로 다시 확인하고 기록합니다.</dd>
               </dl>
             </article>
           </div>
@@ -344,14 +347,14 @@
 
       <section class="view" id="ai" tabindex="-1">
         <div class="band">
-          <h2>AI에 맡기는 일, 직접 판단하는 일</h2>
+          <h2>AI에 맡기는 일, 제가 판단하는 일</h2>
           <div class="split">
             <div>
               <h3>AI에 맡기는 일</h3>
               <p>병원 정보와 사이트맵 정리, 화면 문구 초안, 비급여 가격표 입력</p>
             </div>
             <div>
-              <h3>직접 판단하는 일</h3>
+              <h3>제가 판단하는 일</h3>
               <p>작업 기준과 디자인 방향, 결과 검수와 수정</p>
             </div>
           </div>
@@ -359,8 +362,8 @@
           <ol class="steps">
             <li><b>작업 기준 쓰기</b><code>AGENTS.md</code>에 지켜야 할 규칙을 적습니다.</li>
             <li><b>디자인 정하기</b><code>DESIGN.md</code>에 화면의 기준을 적습니다.</li>
-            <li><b>할 일 나누기</b><code>TODO.md</code>에 작업과 진행 상황을 남깁니다.</li>
-            <li><b>직접 확인하기</b>결과를 보고 고칠 곳을 판단합니다.</li>
+            <li><b>할 일 나누기</b><code>TODO.md</code>에 할 일을 나눠 적고 진행 상황을 남깁니다.</li>
+            <li><b>직접 확인하기</b>결과를 보고 고칠 곳을 찾습니다.</li>
           </ol>
         </div>
       </section>
