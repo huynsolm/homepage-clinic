@@ -71,10 +71,10 @@ button,
   justify-content: center;
   min-height: 44px;
   padding: 0 18px;
-  font: 600 16px/1.2 inherit;
   font-family: inherit;
   font-size: 16px;
   font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -218,8 +218,13 @@ a[target='_blank']::after {
     padding: 0 12px;
     font-size: 15px;
   }
-  #dock .long {
-    display: none;
+  #dock .long,
+  .tools .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 /* 대화 */
@@ -488,8 +493,9 @@ a[target='_blank']::after {
   transform: rotate(-11deg);
   visibility: hidden;
 }
+/* visible로 쓰면 다른 화면으로 옮겨도 도장이 남으므로 inherit */
 .done .stamp {
-  visibility: visible;
+  visibility: inherit;
   animation: thump 0.4s 0.6s cubic-bezier(0.2, 1.5, 0.5, 1) both;
 }
 @keyframes thump {
@@ -569,7 +575,7 @@ a[target='_blank']::after {
   grid-template-rows: 1fr;
 }
 .on .code > div {
-  visibility: visible;
+  visibility: inherit;
 }
 .rx li .term {
   margin-top: 12px;
@@ -762,7 +768,7 @@ ins {
     padding: 4px 12px;
   }
   .pic {
-    height: 62px;
+    height: 50px;
   }
   .notice {
     height: 30px;
@@ -785,7 +791,7 @@ ins {
   .stamp {
     font-size: 19px;
     border-width: 3px;
-    bottom: 8px;
+    bottom: 84px;
   }
   .vital div {
     padding: 3px 2px;
@@ -878,6 +884,7 @@ h2 {
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 700;
   color: var(--teal);
+  text-wrap: balance;
 }
 #wipe {
   border-bottom: 3px solid var(--red);
@@ -1008,6 +1015,10 @@ h2 {
 .chips a:hover {
   border-color: var(--teal);
 }
+.chips a:nth-child(1):hover {
+  background: var(--ok);
+  border-color: var(--ok);
+}
 .ask {
   margin-top: 14px;
   padding: 4px 4px 4px 14px;
@@ -1083,12 +1094,10 @@ h2 {
   }
   .tools nav a {
     font-size: 15px;
+    white-space: nowrap;
   }
   .tools button {
     padding: 0 10px;
-  }
-  .tools .long {
-    display: none;
   }
   .logo {
     width: 80px;
@@ -1107,6 +1116,42 @@ h2 {
   .chips a {
     padding: 6px 10px;
     font-size: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .tools,
+  .tools nav {
+    gap: 8px;
+  }
+  .tools nav a,
+  .tools button {
+    font-size: 14px;
+  }
+  .tools button {
+    padding: 0 8px;
+  }
+  .logo {
+    width: 68px;
+  }
+  .desk {
+    gap: 12px;
+    padding-top: 12px;
+  }
+  .room {
+    padding: 12px;
+  }
+  .hello {
+    line-height: 1.5;
+  }
+  .chips {
+    margin-top: 10px;
+  }
+  .chips a {
+    padding-inline: 6px;
+  }
+  .vital dd {
+    font-size: 15px;
+    white-space: nowrap;
   }
 }
 /* 진료실 */
@@ -1144,15 +1189,22 @@ h2 {
 .vital .ok::after {
   font-weight: 700;
 }
-.rx [aria-pressed='true'] {
+.rx li button {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--on);
+}
+.rx li button:hover {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+.rx li.on button {
   background: var(--soft);
   border-color: var(--ok);
   color: var(--ok);
 }
-.rx li [aria-pressed='false'] {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: var(--on);
+.rx li.on button:hover {
+  background: var(--card);
 }
 .end {
   border-top: 1px solid var(--line);

@@ -17,6 +17,7 @@
   // 직접 입력한 질문에서 찾을 단어. 위에서부터 먼저 맞는 것을 사용
   const rules = [
     ['summary', /요약|30초|간단|바쁘|바빠/],
+    ['ai', /(ai|에이아이|인공지능) ?활용/i],
     ['cases', /사례|포트폴리오|프로젝트|진료 ?기록|만든|gulp|걸프|챗봇|와인|viewport/i],
     ['contact', /연락|메일|경력|이력|기술|스택|회사|github|깃허브|css|html|react|리액트|next|typescript/i],
     ['ai', /ai|에이아이|인공지능|클로드|챗지피티|자동화|비급여|가격표|사이트맵/i],
@@ -93,7 +94,7 @@
     route();
   });
   addEventListener('keydown', (e) => {
-    if (cur === 'chat' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (cur === 'chat' || e.altKey || e.shiftKey || e.ctrlKey || e.metaKey) return;
     const b = e.key === 'ArrowRight' ? $('next') : e.key === 'ArrowLeft' ? $('prev') : 0;
     if (b && !b.hidden) b.click();
   });
@@ -117,7 +118,7 @@
           ? `<a href="${h}" target="_blank" rel="noopener">${t}<span class="sr"> (새 창)</span></a>`
           : `<a href="${h}">${t}</a>`;
     d.className = 'card';
-    d.innerHTML = `<b>경력</b><span>웹 퍼블리싱 10년 이상, 현재 페이지원 재직</span><b>기술</b><span>HTML, CSS, SCSS, Gulp, CMS 운영, 웹 접근성</span><b>강점</b><span>반복 업무를 AI 스킬로 만들고 결과는 직접 검수</span><b>대표 작업</b><span>${l(P + 'gulp-template', '병원 템플릿')} ${l(P + 'ezmedicom', '기업 사이트')} ${l(P + 'yuni-wine', '와인 브랜드')}</span><b>연락처</b><span>${l('mailto:salbulkyb@gmail.com', 'salbulkyb@gmail.com')}</span>`;
+    d.innerHTML = `<b>경력</b><span>웹퍼블리싱 10년 이상, 현재 페이지원 재직</span><b>기술</b><span>HTML, CSS, SCSS, Gulp, CMS 운영, 웹 접근성</span><b>강점</b><span>반복 업무를 AI 스킬로 만들고 결과는 직접 검수</span><b>대표 작업</b><span>${l(P + 'gulp-template', '병원 템플릿')} ${l(P + 'ezmedicom', '기업 사이트')} ${l(P + 'yuni-wine', '와인 브랜드')}</span><b>연락처</b><span>${l('mailto:salbulkyb@gmail.com', 'salbulkyb@gmail.com')}</span>`;
     return d;
   };
   const clear = () => {
@@ -130,6 +131,7 @@
     const m = add('me');
     m.textContent = q;
     ask.value = '';
+    $('say').textContent = ''; // 같은 답이 이어져도 다시 읽도록 비움
     form.classList.add('send');
     const p = add('ai pending');
     p.innerHTML =

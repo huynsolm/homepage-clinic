@@ -32,7 +32,7 @@
           <path class="beat" d="M97 23h9l5-15 8 28 6-18 4 5h13" />
         </svg>
         <nav aria-label="바로 가기"><a href="#cases">작업 사례</a><a href="#contact">경력과 연락처</a></nav>
-        <button id="still" type="button" aria-pressed="false"><span class="long">움직임 </span>멈추기</button>
+        <button id="still" type="button"><span class="long">움직임 </span>멈추기</button>
       </div>
       <div class="desk">
         <div class="id">
@@ -43,7 +43,7 @@
         <div class="room">
           <p class="hello">
             안녕하세요. 병원, 기업, 와인 브랜드 홈페이지를 만들고 운영해요. 반복되는 일은 AI에 맡기고, 나온 결과는 제가
-            다시 확인합니다. 무엇부터 보여드릴까요?
+            다시 확인해요. 무엇부터 보여드릴까요?
           </p>
           <nav class="chips" id="chips" aria-label="질문으로 이동">
             <a href="#contact" data-id="summary">30초로 요약해 주세요</a><a href="#clinic">아픈 홈페이지를 고쳐볼래요</a
@@ -52,7 +52,7 @@
           </nav>
           <form class="ask" id="form">
             <label class="sr" for="ask">질문 입력</label
-            ><input id="ask" autocomplete="off" maxlength="80" placeholder="질문을 고르거나 직접 입력하세요" /><button
+            ><input id="ask" autocomplete="off" maxlength="80" placeholder="질문을 직접 입력하세요" /><button
               aria-label="보내기"
             >
               <svg
@@ -77,11 +77,11 @@
       <span class="sr" id="say" role="status"></span>
     </header>
     <main>
-      <div class="view" id="clinic" tabindex="-1">
+      <section class="view" id="clinic" tabindex="-1" aria-labelledby="rx-t">
         <div class="ecg" aria-hidden="true">
           <svg viewBox="0 0 2400 84"><path id="beat" /></svg>
         </div>
-        <section class="band lab" id="lab" aria-labelledby="rx-t">
+        <div class="band lab" id="lab">
           <div class="stage">
             <div class="phone" id="phone" role="img" aria-label="고장 난 가상 병원 홈페이지의 모바일 화면">
               <div class="site">
@@ -160,7 +160,7 @@
                     <h3>사진이 늦게 뜬다</h3>
                     <p>원본 사진을 줄이지 않고 그대로 올렸습니다.</p>
                   </div>
-                  <button type="button" id="b-img" aria-pressed="false" aria-label="사진이 늦게 뜬다 처방">처방</button>
+                  <button type="button" id="b-img" aria-label="사진이 늦게 뜬다 처방">처방</button>
                 </div>
                 <div class="code">
                   <div>
@@ -177,7 +177,7 @@
                     <h3>화면이 자꾸 밀린다</h3>
                     <p>공지가 뒤늦게 뜨면서 아래 내용을 밀어냅니다.</p>
                   </div>
-                  <button type="button" id="b-shift" aria-pressed="false" aria-label="화면이 자꾸 밀린다 처방">
+                  <button type="button" id="b-shift" aria-label="화면이 자꾸 밀린다 처방">
                     처방
                   </button>
                 </div>
@@ -195,7 +195,7 @@
                     <h3>휴대폰에서 잘린다</h3>
                     <p>너비를 500px로 고정해 오른쪽이 안 보입니다.</p>
                   </div>
-                  <button type="button" id="b-mob" aria-pressed="false" aria-label="휴대폰에서 잘린다 처방">
+                  <button type="button" id="b-mob" aria-label="휴대폰에서 잘린다 처방">
                     처방
                   </button>
                 </div>
@@ -213,11 +213,11 @@
                     <h3>글자가 흐리다</h3>
                     <p>글자색이 배경과 비슷해 잘 안 읽힙니다.</p>
                   </div>
-                  <button type="button" id="b-con" aria-pressed="false" aria-label="글자가 흐리다 처방">처방</button>
+                  <button type="button" id="b-con" aria-label="글자가 흐리다 처방">처방</button>
                 </div>
                 <div class="code">
                   <div>
-                    <p class="term">글자 명암비. AA 기준은 4.5:1 이상. 이 화면에 실제로 쓴 코드</p>
+                    <p class="term">글자 명암비. 본문 크기의 AA 기준은 4.5:1 이상. 이 화면에 실제로 쓴 코드</p>
                     <pre><del>.txt { color: #cbd5d7; }</del>
 <ins>.txt { color: #0b2c34; }</ins></pre>
                   </div>
@@ -229,8 +229,8 @@
               ><a class="btn fill" href="#cases">실제 작업 보기</a>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <section class="view" id="about" tabindex="-1" aria-labelledby="about-t">
         <div class="band who">
@@ -247,15 +247,15 @@
         </div>
       </section>
 
-      <section class="view" id="cases" tabindex="-1">
+      <section class="view" id="cases" tabindex="-1" aria-labelledby="cases-t">
         <div class="band">
-          <h2>진료 기록</h2>
+          <h2 id="cases-t">진료 기록</h2>
           <div class="chart">
             <article>
               <h3>AI로 하는 병원 홈페이지 제작 준비</h3>
               <dl>
                 <dt>증상</dt>
-                <dd>병원마다 분석하고, 문구를 쓰고, 가격표를 입력하는 일이 반복됐습니다.</dd>
+                <dd>병원마다 정보를 분석하고, 문구를 쓰고, 가격표를 입력하는 일이 반복됐습니다.</dd>
                 <dt>처방</dt>
                 <dd>작업마다 AI 스킬을 만들었습니다.</dd>
                 <dt>경과</dt>
@@ -329,9 +329,9 @@
         </div>
       </section>
 
-      <section class="view" id="ai" tabindex="-1">
+      <section class="view" id="ai" tabindex="-1" aria-labelledby="ai-t">
         <div class="band">
-          <h2>AI에 맡기는 일, 제가 판단하는 일</h2>
+          <h2 id="ai-t">AI에 맡기는 일, 제가 판단하는 일</h2>
           <div class="split">
             <div>
               <h3>AI에 맡기는 일</h3>
@@ -352,7 +352,7 @@
         </div>
       </section>
     </main>
-    <footer class="view" id="contact" tabindex="-1">
+    <footer class="view" id="contact" tabindex="-1" aria-label="경력과 연락처">
       <div class="band more">
         <section>
           <h2>경력</h2>

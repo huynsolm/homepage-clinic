@@ -70,7 +70,6 @@
     e.classList.toggle('on', on);
     lab.classList.toggle('f-' + e.dataset.f, on);
     const b = e.querySelector('button');
-    b.setAttribute('aria-pressed', on);
     b.textContent = on ? '되돌리기' : '처방';
     b.setAttribute('aria-label', e.querySelector('h3').textContent + ' ' + b.textContent);
   };
@@ -80,18 +79,23 @@
     void s.offsetWidth;
     s.classList.add('go');
   };
+  // 한 번에 치료: 아직 차례가 오지 않은 증상과 타이머
+  const timers = new Map();
+  const cancel = (e) => {
+    clearTimeout(timers.get(e));
+    timers.delete(e);
+  };
   items.forEach((e) =>
     e.querySelector('button').addEventListener('click', () => {
+      cancel(e); // 직접 누른 증상은 예약된 처방보다 우선
       const on = !e.classList.contains('on');
       if (on) sweep();
       set(e, on);
       draw();
     }),
   );
-  let timers = [];
   $('all').addEventListener('click', () => {
-    timers.forEach(clearTimeout);
-    timers = [];
+    items.forEach(cancel);
     if (fixed().length === 4) {
       items.forEach((e) => set(e, false));
       draw();
@@ -105,8 +109,10 @@
     items
       .filter((e) => !e.classList.contains('on'))
       .forEach((e, i) =>
-        timers.push(
+        timers.set(
+          e,
           setTimeout(() => {
+            timers.delete(e);
             sweep();
             set(e, true);
             draw();
@@ -116,8 +122,15 @@
   });
   $('still').addEventListener('click', () => {
     const s = document.body.classList.toggle('still');
-    $('still').setAttribute('aria-pressed', s);
     $('still').innerHTML = s ? '<span class="long">다시 </span>움직이기' : '<span class="long">움직임 </span>멈추기';
+    // 치료 도중 멈추면 남은 처방을 한꺼번에 적용
+    if (s && timers.size) {
+      [...timers.keys()].forEach((e) => {
+        cancel(e);
+        set(e, true);
+      });
+      draw();
+    }
   });
   draw();
 }
