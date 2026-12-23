@@ -95,6 +95,8 @@
   });
   addEventListener('keydown', (e) => {
     if (cur === 'chat' || e.altKey || e.shiftKey || e.ctrlKey || e.metaKey) return;
+    // 본문의 링크나 버튼을 쓰는 중에는 화면을 넘기지 않음
+    if (e.target.closest('a, button, summary') && !e.target.closest('#dock')) return;
     const b = e.key === 'ArrowRight' ? $('next') : e.key === 'ArrowLeft' ? $('prev') : 0;
     if (b && !b.hidden) b.click();
   });

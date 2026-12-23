@@ -850,6 +850,12 @@ ins {
     top: 52%;
   }
 }
+/* 고정된 미리보기(약 290px)가 키보드 포커스를 가리지 않게 그 아래에서 멈춤 */
+@media (max-width: 660px) and (min-height: 601px) {
+  #clinic {
+    scroll-padding-top: 300px;
+  }
+}
 @media (max-width: 660px) and (max-height: 600px) {
   .stage {
     position: static;
@@ -1355,6 +1361,11 @@ ins {
 #ai > .band {
   margin-block: 0 auto;
 }
+@media (min-width: 661px) {
+  #ai > .band {
+    padding-top: clamp(44px, 8vh, 80px);
+  }
+}
 .rules {
   margin: -18px 0 38px;
   background: var(--card);
@@ -1419,6 +1430,7 @@ ins {
 }
 .rules li::before {
   content: '+';
+  content: '+' / ''; /* 기호는 읽지 않음 */
   display: inline-block;
   width: 18px;
   color: #7ae0b9;
