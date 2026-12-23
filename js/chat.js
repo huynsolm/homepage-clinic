@@ -120,7 +120,7 @@
           ? `<a href="${h}" target="_blank" rel="noopener">${t}<span class="sr"> (새 창)</span></a>`
           : `<a href="${h}">${t}</a>`;
     d.className = 'card';
-    d.innerHTML = `<b>경력</b><span>웹퍼블리싱 10년 이상, 현재 페이지원 재직</span><b>기술</b><span>HTML, CSS, SCSS, Gulp, CMS 운영, 웹 접근성</span><b>강점</b><span>반복 업무를 AI 스킬로 만들고 결과는 직접 검수</span><b>대표 작업</b><span>${l(P + 'gulp-template', '병원 템플릿')} ${l(P + 'ezmedicom', '기업 사이트')} ${l(P + 'yuni-wine', '와인 브랜드')}</span><b>연락처</b><span>${l('mailto:salbulkyb@gmail.com', 'salbulkyb@gmail.com')}</span>`;
+    d.innerHTML = `<b>경력</b><span>웹퍼블리싱 10년 이상, 현재 페이지원 재직</span><b>기술</b><span>HTML, CSS, SCSS, Gulp, CMS 운영, 웹 접근성</span><b>강점</b><span>AI로 반복 업무를 줄이고 결과는 직접 검수. 주간업무 정리는 30분에서 5분으로 단축</span><b>대표 작업</b><span>${l(P + 'gulp-template', '병원 템플릿')} ${l(P + 'ezmedicom', '기업 사이트')} ${l(P + 'yuni-wine', '와인 브랜드')}</span><b>연락처</b><span>${l('mailto:salbulkyb@gmail.com', 'salbulkyb@gmail.com')}</span>`;
     return d;
   };
   const clear = () => {

@@ -1260,7 +1260,7 @@ ins {
 /* 진료 기록 */
 .chart {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 26px;
   background: var(--card);
   border: 1px solid var(--line);
@@ -1269,8 +1269,11 @@ ins {
 .chart article {
   padding: 26px 28px 24px;
 }
-.chart article + article {
+.chart article:nth-child(even) {
   border-left: 1px solid var(--line);
+}
+.chart article:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
 }
 .chart h3 {
   font-size: 21px;
@@ -1314,7 +1317,7 @@ ins {
   .chart article {
     padding: 20px;
   }
-  .chart article + article {
+  .chart article:nth-child(n + 2) {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
