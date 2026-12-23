@@ -1474,6 +1474,17 @@ ins {
 .more > section li b {
   color: var(--ink);
 }
+.more > section li span {
+  margin-left: 6px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--sub);
+}
+@media (max-width: 560px) {
+  .more > section li b {
+    flex-basis: 100%;
+  }
+}
 .more > section li:first-child,
 .more > section li:first-child b {
   color: var(--ok);
