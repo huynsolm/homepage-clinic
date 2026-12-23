@@ -1351,6 +1351,88 @@ ins {
     padding: 18px 20px;
   }
 }
+/* 규칙을 펼쳐도 위쪽 내용이 움직이지 않게 위에 맞춤 */
+#ai > .band {
+  margin-block: 0 auto;
+}
+.rules {
+  margin: -18px 0 38px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+}
+.rules summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 10px 28px;
+  border-radius: var(--r2);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--teal);
+  cursor: pointer;
+}
+.rules summary::-webkit-details-marker {
+  display: none;
+}
+.rules summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.rules[open] summary::after {
+  margin-top: 5px;
+  transform: rotate(-135deg);
+}
+.rules summary:focus-visible {
+  outline-offset: -3px;
+}
+.rules summary:hover {
+  background: var(--soft);
+}
+.rules > div {
+  padding: 8px 28px 24px;
+}
+.rules p {
+  color: var(--sub);
+  font-size: 16px;
+}
+.rules ul {
+  margin-top: 12px;
+  padding: 14px 20px;
+  border-radius: var(--r1);
+  background: light-dark(#102d32, #0b1f23);
+  color: #e7f3f1;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.rules li {
+  padding: 4px 0 4px 18px;
+  text-indent: -18px;
+}
+.rules li::before {
+  content: '+';
+  display: inline-block;
+  width: 18px;
+  color: #7ae0b9;
+  font-weight: 700;
+  text-indent: 0;
+}
+@media (max-width: 660px) {
+  .rules summary {
+    padding-inline: 20px;
+  }
+  .rules > div {
+    padding: 8px 20px 20px;
+  }
+}
 #ai .band > h3 {
   font-size: 18px;
   margin-bottom: 16px;
