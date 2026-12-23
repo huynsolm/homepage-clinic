@@ -34,7 +34,7 @@
     log.append(p);
     return p;
   };
-  const down = () => (log.scrollTop = log.scrollHeight);
+  const down = () => log.lastElementChild?.scrollIntoView({ block: 'nearest' });
   // 화면 전환: 주소의 #이름으로 화면을 고르므로 뒤로 가기도 동작
   const order = ['chat', 'clinic', 'about', 'cases', 'ai', 'contact'];
   let cur = '',

@@ -1,15 +1,400 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>홈페이지 진료실 시안 비교</title>
-<style>body{max-width:32em;margin:12vh auto;padding:0 20px;font:17px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}a{display:block;padding:14px 0;border-bottom:1px solid #ccc;color:#111}</style>
-</head>
-<body>
-<h1>홈페이지 진료실 시안 비교</h1>
-<a href="redline/">A. 교정지</a>
-<a href="medical/">B. 메디컬 미니멀</a>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>김영빈 웹퍼블리셔 포트폴리오, 홈페이지 진료실</title>
+    <meta
+      name="description"
+      content="병원, 기업, 와인 브랜드 홈페이지를 만들고 운영하는 웹퍼블리셔 김영빈의 포트폴리오입니다."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="js/clinic.js" defer></script>
+    <script src="js/chat.js" defer></script>
+  </head>
+  <body>
+    <header class="chat view" id="chat" tabindex="-1">
+      <div class="tools">
+        <svg class="logo" viewBox="0 0 146 44" role="img" aria-label="biny">
+          <path
+            d="M5 4v28M5 23a9 9 0 1 0 18 0 9 9 0 1 0-18 0M33 14v18M43 32V14M43 23a9 9 0 0 1 18 0v9M71 14v9a9 9 0 0 0 18 0M89 14v18a8 8 0 0 1-8 8h-7"
+          />
+          <circle cx="33" cy="5.500" r="3" />
+          <path class="beat" d="M97 23h9l5-15 8 28 6-18 4 5h13" />
+        </svg>
+        <nav aria-label="바로 가기"><a href="#cases">작업 사례</a><a href="#contact">경력과 연락처</a></nav>
+        <button id="still" type="button" aria-pressed="false"><span class="long">움직임 </span>멈추기</button>
+      </div>
+      <div class="desk">
+        <div class="id">
+          <h1>홈페이지 진료실</h1>
+          <p class="name">10년 이상 경력의 웹퍼블리셔 김영빈</p>
+          <p>반응형 퍼블리싱, 웹 접근성, CMS 운영, AI 업무 자동화</p>
+        </div>
+        <div class="room">
+          <p class="hello">
+            안녕하세요. 병원, 기업, 와인 브랜드 홈페이지를 만들고 운영해요. 반복되는 일은 AI에 맡기고, 나온 결과는 제가
+            다시 확인합니다. 무엇부터 보여드릴까요?
+          </p>
+          <nav class="chips" id="chips" aria-label="질문으로 이동">
+            <a href="#contact" data-id="summary">30초로 요약해 주세요</a><a href="#clinic">아픈 홈페이지를 고쳐볼래요</a
+            ><a href="#ai">AI는 어떻게 쓰세요?</a><a href="#cases">작업 사례를 보여주세요</a
+            ><a href="#about">어떤 일을 하세요?</a><a href="#contact">경력과 연락처가 궁금해요</a>
+          </nav>
+          <form class="ask" id="form">
+            <label class="sr" for="ask">질문 입력</label
+            ><input id="ask" autocomplete="off" maxlength="80" placeholder="질문을 고르거나 직접 입력하세요" /><button
+              aria-label="보내기"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10 17V3M4 9l6-6 6 6" />
+              </svg>
+            </button>
+          </form>
+          <small>정해진 답으로 메뉴를 안내합니다. 실제 AI가 답하지는 않습니다.</small>
+          <div class="log" id="log" role="region" aria-label="답변"></div>
+        </div>
+      </div>
+      <span class="sr" id="say" role="status"></span>
+    </header>
+    <main>
+      <div class="view" id="clinic" tabindex="-1">
+        <div class="ecg" aria-hidden="true">
+          <svg viewBox="0 0 2400 84"><path id="beat" /></svg>
+        </div>
+        <section class="band lab" id="lab" aria-labelledby="rx-t">
+          <div class="stage">
+            <div class="phone" id="phone" role="img" aria-label="고장 난 가상 병원 홈페이지의 모바일 화면">
+              <div class="site">
+                <div class="bar"><b>새봄의원</b><span>진료 안내</span><span>오시는 길</span></div>
+                <div class="notice">토요일도 진료합니다</div>
+                <div class="pic">
+                  <svg viewBox="0 0 320 176" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                      <linearGradient id="s" x2="0" y2="1">
+                        <stop stop-color="#66bfe8" />
+                        <stop offset="1" stop-color="#d5f1f2" />
+                      </linearGradient>
+                    </defs>
+                    <path fill="url(#s)" d="M0 0h320v176H0z" />
+                    <circle cx="262" cy="38" r="17" fill="#fff3b8" />
+                    <path fill="#8accb9" d="M0 128q60-46 130-14t190-18v80H0z" />
+                    <path fill="#fff" d="M76 48h142v106H76z" />
+                    <path fill="#cfdfe2" d="M218 48l32 16v90h-32z" />
+                    <path fill="#1c7d7a" d="M68 40h152l36 18v9l-38-17H68z" />
+                    <path
+                      fill="#2c6f8c"
+                      d="M90 64h30v24H90zm42 0h30v24h-30zm42 0h30v24h-30zM90 102h30v24H90zm84 0h30v24h-30z"
+                    />
+                    <path
+                      fill="#9bd3e6"
+                      d="M90 64h30L90 84zm42 0h30l-30 20zm42 0h30l-30 20zM90 102h30l-30 20zm84 0h30l-30 20z"
+                    />
+                    <path fill="#0b2c34" d="M132 104h30v50h-30z" />
+                    <path fill="#f58a7e" d="M126 98h42v8h-42z" />
+                    <path fill="#d8cbb2" d="M0 152h320v24H0z" />
+                    <path fill="#7d5a42" d="M36 116h6v40h-6zM280 122h6v34h-6z" />
+                    <circle cx="39" cy="102" r="24" fill="#2d9471" />
+                    <circle cx="32" cy="96" r="14" fill="#55b98d" />
+                    <circle cx="283" cy="110" r="20" fill="#2d9471" />
+                    <circle cx="278" cy="105" r="11" fill="#55b98d" />
+                  </svg>
+                </div>
+                <div class="txt">
+                  <b>편하게 오세요, 꼼꼼히 봅니다</b>
+                  <p>처음 오시는 분도 온라인으로 예약하고 기다림 없이 진료받으세요.</p>
+                  <span>진료 예약</span>
+                </div>
+              </div>
+              <div class="scan" id="scan"></div>
+              <div class="stamp">퇴원</div>
+            </div>
+            <dl class="vital" aria-label="건강검진표">
+              <div data-v="img">
+                <dt>사진</dt>
+                <dd>흐림</dd>
+              </div>
+              <div data-v="shift">
+                <dt>배치</dt>
+                <dd>밀림</dd>
+              </div>
+              <div data-v="mob">
+                <dt>너비</dt>
+                <dd></dd>
+              </div>
+              <div data-v="con">
+                <dt>명암비</dt>
+                <dd></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="rx">
+            <h2 id="rx-t">아픈 홈페이지를 고쳐보세요</h2>
+            <p>
+              연습용으로 만든 가상 병원이고, 증상은 네 가지입니다. 처방을 누르면 화면과 검진표가 바뀌고 고친 코드가
+              열립니다.
+            </p>
+            <ul>
+              <li data-f="img">
+                <div>
+                  <div>
+                    <h3>사진이 늦게 뜬다</h3>
+                    <p>원본 사진을 줄이지 않고 그대로 올렸습니다.</p>
+                  </div>
+                  <button type="button" id="b-img" aria-pressed="false" aria-label="사진이 늦게 뜬다 처방">처방</button>
+                </div>
+                <div class="code">
+                  <div>
+                    <p class="term">이미지 로딩(LCP)을 개선할 때 쓰는 실무 예시</p>
+                    <pre><del>&lt;img src="clinic.jpg"&gt;</del>
+<ins>&lt;img src="clinic.webp" width="640" height="352"
+  fetchpriority="high" alt="새봄의원 건물"&gt;</ins></pre>
+                  </div>
+                </div>
+              </li>
+              <li data-f="shift">
+                <div>
+                  <div>
+                    <h3>화면이 자꾸 밀린다</h3>
+                    <p>공지가 뒤늦게 뜨면서 아래 내용을 밀어냅니다.</p>
+                  </div>
+                  <button type="button" id="b-shift" aria-pressed="false" aria-label="화면이 자꾸 밀린다 처방">
+                    처방
+                  </button>
+                </div>
+                <div class="code">
+                  <div>
+                    <p class="term">레이아웃 밀림(CLS)을 막을 때 쓰는 실무 예시</p>
+                    <pre><del>.notice { height: auto; }</del>
+<ins>.notice { min-height: 50px; }</ins></pre>
+                  </div>
+                </div>
+              </li>
+              <li data-f="mob">
+                <div>
+                  <div>
+                    <h3>휴대폰에서 잘린다</h3>
+                    <p>너비를 500px로 고정해 오른쪽이 안 보입니다.</p>
+                  </div>
+                  <button type="button" id="b-mob" aria-pressed="false" aria-label="휴대폰에서 잘린다 처방">
+                    처방
+                  </button>
+                </div>
+                <div class="code">
+                  <div>
+                    <p class="term">고정 너비. 이 화면에 실제로 쓴 코드</p>
+                    <pre><del>.site { width: 500px; }</del>
+<ins>.site { width: 100%; }</ins></pre>
+                  </div>
+                </div>
+              </li>
+              <li data-f="con">
+                <div>
+                  <div>
+                    <h3>글자가 흐리다</h3>
+                    <p>글자색이 배경과 비슷해 잘 안 읽힙니다.</p>
+                  </div>
+                  <button type="button" id="b-con" aria-pressed="false" aria-label="글자가 흐리다 처방">처방</button>
+                </div>
+                <div class="code">
+                  <div>
+                    <p class="term">글자 명암비. AA 기준은 4.5:1 이상. 이 화면에 실제로 쓴 코드</p>
+                    <pre><del>.txt { color: #cbd5d7; }</del>
+<ins>.txt { color: #0b2c34; }</ins></pre>
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <div class="end">
+              <span id="left" role="status">남은 증상 4개</span><button type="button" id="all">한 번에 치료</button
+              ><a class="btn fill" href="#cases">실제 작업 보기</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="view" id="about" tabindex="-1" aria-labelledby="about-t">
+        <div class="band who">
+          <div>
+            <h2 id="about-t">실제로도 이런 일을 합니다</h2>
+            <p>반복되는 일은 AI로 줄입니다. 기준을 세우고 마지막에 확인하는 건 제 몫입니다.</p>
+          </div>
+          <ul>
+            <li><b>제작</b>병원, 기업, 와인 브랜드의 반응형 홈페이지를 만듭니다.</li>
+            <li><b>운영</b>병원 홈페이지 CMS를 관리하면서 메인을 리뉴얼하고 페이지를 추가합니다.</li>
+            <li><b>점검</b>시맨틱 마크업과 키보드 조작을 점검하고, 브라우저마다 화면을 확인합니다.</li>
+            <li><b>앱 화면</b>메신저 앱의 메시지 창과 업무 화면을 유지보수합니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="view" id="cases" tabindex="-1">
+        <div class="band">
+          <h2>진료 기록</h2>
+          <div class="chart">
+            <article>
+              <h3>AI로 하는 병원 홈페이지 제작 준비</h3>
+              <dl>
+                <dt>증상</dt>
+                <dd>병원마다 분석하고, 문구를 쓰고, 가격표를 입력하는 일이 반복됐습니다.</dd>
+                <dt>처방</dt>
+                <dd>작업마다 AI 스킬을 만들었습니다.</dd>
+                <dt>경과</dt>
+                <dd>세 가지 일을 정해둔 기준대로 처리합니다.<br /><a href="#ai">AI와 일하는 방식 보기</a></dd>
+              </dl>
+            </article>
+            <article>
+              <h3>
+                <a href="https://biny-gilt.vercel.app/projects/gulp-template" target="_blank" rel="noopener"
+                  >병원 홈페이지 제작 환경<span class="sr"> (새 창)</span></a
+                >
+              </h3>
+              <dl>
+                <dt>증상</dt>
+                <dd>병원 홈페이지마다 비슷한 구조를 다시 만들었습니다.</dd>
+                <dt>처방</dt>
+                <dd>공통 구조와 스킨마다 다른 부분을 나눠 Gulp 템플릿으로 만들었습니다.</dd>
+                <dt>경과</dt>
+                <dd>스킨 8개를 한 환경에서 확인합니다.</dd>
+              </dl>
+            </article>
+            <article>
+              <h3>
+                <a href="https://biny-gilt.vercel.app/projects/viewport-watch" target="_blank" rel="noopener"
+                  >Viewport Watch<span class="sr"> (새 창)</span></a
+                >
+              </h3>
+              <dl>
+                <dt>증상</dt>
+                <dd>반응형 화면을 캡처해 놓고 눈으로 비교했습니다.</dd>
+                <dt>처방</dt>
+                <dd>기준 이미지와 지금 화면을 비교하는 CLI 도구를 만들었습니다.</dd>
+                <dt>경과</dt>
+                <dd>달라진 곳을 같은 방법으로 다시 확인하고 기록합니다.</dd>
+              </dl>
+            </article>
+          </div>
+          <h3 class="etc">다른 작업</h3>
+          <ul class="list">
+            <li>
+              <a href="https://biny-gilt.vercel.app/projects/ezmedicom" target="_blank" rel="noopener"
+                ><b>헬스케어 SCM 기업 사이트</b>전체 페이지 퍼블리싱<span class="sr"> (새 창)</span></a
+              >
+            </li>
+            <li>
+              <a href="https://biny-gilt.vercel.app/projects/yuni-wine" target="_blank" rel="noopener"
+                ><b>와인 브랜드 사이트</b>전체 페이지 퍼블리싱<span class="sr"> (새 창)</span></a
+              >
+            </li>
+            <li>
+              <a href="https://biny-gilt.vercel.app/projects/react-cms-preview" target="_blank" rel="noopener"
+                ><b>CMS 컴포넌트 미리보기</b>React로 만든 개인 도구<span class="sr"> (새 창)</span></a
+              >
+            </li>
+            <li>
+              <a href="https://biny-gilt.vercel.app/projects/accessibility-audit" target="_blank" rel="noopener"
+                ><b>접근성 마크업 점검기</b>HTML을 붙여 넣어 점검<span class="sr"> (새 창)</span></a
+              >
+            </li>
+            <li>
+              <a href="https://biny-gilt.vercel.app/projects/web-review" target="_blank" rel="noopener"
+                ><b>웹페이지 표준 검수</b>주소를 넣어 여러 페이지 비교<span class="sr"> (새 창)</span></a
+              >
+            </li>
+            <li>
+              <a href="https://biny-gilt.vercel.app/projects/publishing-guide-chatbot" target="_blank" rel="noopener"
+                ><b>퍼블리싱 가이드 챗봇</b>출처와 함께 답하는 챗봇<span class="sr"> (새 창)</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="view" id="ai" tabindex="-1">
+        <div class="band">
+          <h2>AI에 맡기는 일, 제가 판단하는 일</h2>
+          <div class="split">
+            <div>
+              <h3>AI에 맡기는 일</h3>
+              <p>병원 정보와 사이트맵 정리, 화면 문구 초안, 비급여 가격표 입력</p>
+            </div>
+            <div>
+              <h3>제가 판단하는 일</h3>
+              <p>작업 기준과 디자인 방향, 결과 검수와 수정</p>
+            </div>
+          </div>
+          <h3>일하는 순서</h3>
+          <ol class="steps">
+            <li><b>작업 기준 쓰기</b><code>AGENTS.md</code>에 지켜야 할 규칙을 적습니다.</li>
+            <li><b>디자인 정하기</b><code>DESIGN.md</code>에 화면의 기준을 적습니다.</li>
+            <li><b>할 일 나누기</b><code>TODO.md</code>에 할 일을 나눠 적고 진행 상황을 남깁니다.</li>
+            <li><b>직접 확인하기</b>결과를 보고 고칠 곳을 찾습니다.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer class="view" id="contact" tabindex="-1">
+      <div class="band more">
+        <section>
+          <h2>경력</h2>
+          <ul>
+            <li><b>페이지원</b>2024.11 ~ 현재</li>
+            <li><b>아이디에스앤트러스트</b>2022.03 ~ 2024.10</li>
+            <li><b>엠서클 (현 하나누리)</b>2020.12 ~ 2022.02</li>
+            <li><b>방과후 로봇강사, 학원강사</b>2014.12 ~ 2020.11</li>
+            <li><b>맥스마인</b>2010.01 ~ 2014.11</li>
+          </ul>
+        </section>
+        <div>
+          <section>
+            <h2>연락처</h2>
+            <ul class="tel">
+              <li><b>이메일</b><a href="mailto:salbulkyb@gmail.com">salbulkyb@gmail.com</a></li>
+              <li>
+                <b>GitHub</b
+                ><a href="https://github.com/huynsolm" target="_blank" rel="noopener"
+                  >github.com/huynsolm<span class="sr"> (새 창)</span></a
+                >
+              </li>
+              <li>
+                <b>홈페이지</b
+                ><a href="https://biny-gilt.vercel.app/" target="_blank" rel="noopener"
+                  >biny-gilt.vercel.app<span class="sr"> (새 창)</span></a
+                >
+              </li>
+            </ul>
+          </section>
+          <section class="skill">
+            <h2>기술</h2>
+            <p><b>실무에서 사용</b>HTML, CSS, SCSS, Gulp, Babel, CMS 운영, 접근성과 브라우저 점검</p>
+            <p><b>배우며 만드는 중</b>React, Next.js, TypeScript</p>
+          </section>
+        </div>
+      </div>
+    </footer>
+    <div id="wipe" aria-hidden="true"></div>
+    <nav id="dock" class="off" aria-label="화면 이동">
+      <button id="back" class="fill" type="button">다른 질문 하기</button
+      ><a class="btn" id="prev" href="#clinic">이전</a><a class="btn" id="next" href="#about">다음</a>
+    </nav>
+  </body>
 </html>
