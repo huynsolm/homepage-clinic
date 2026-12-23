@@ -1074,6 +1074,35 @@ h2 {
 .log .ai {
   margin-top: 12px;
 }
+/* 답변이 나오기 전에는 그 자리에 대표 작업을 보여 준다 */
+.peek {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+  color: var(--sub);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.log:not(:empty) + .peek {
+  display: none;
+}
+.peek img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+}
+.peek:hover {
+  color: var(--ink);
+}
+.peek:hover img {
+  border-color: var(--teal);
+}
 .log .card {
   margin-top: 10px;
   padding: 18px 22px;
@@ -1129,6 +1158,10 @@ h2 {
   }
   .log .card {
     padding: 16px;
+  }
+  .peek {
+    gap: 8px;
+    margin-top: 24px;
   }
 }
 @media (max-width: 380px) {
@@ -1266,44 +1299,118 @@ ins {
   line-height: 1.4;
   color: #fff;
 }
-/* 진료 기록 */
-.chart {
+/* 작업 사례: 왼쪽에 대표작 하나, 오른쪽에 둘 */
+.works {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 26px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+.works article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r3);
 }
-.chart article {
-  padding: 26px 28px 24px;
+.works article:first-child {
+  grid-row: span 2;
 }
-.chart article:nth-child(even) {
-  border-left: 1px solid var(--line);
+.works article:hover {
+  border-color: var(--teal);
 }
-.chart article:nth-child(n + 3) {
-  border-top: 1px solid var(--line);
+.works img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--line);
 }
-.chart h3 {
-  font-size: 21px;
-  margin-bottom: 14px;
+.works article:first-child img {
+  aspect-ratio: 16 / 10;
+}
+.works article + article img {
+  flex: 1 1 0;
+  min-height: 170px;
+  aspect-ratio: auto;
+}
+.works article > div {
+  padding: 18px 24px 20px;
+}
+.works h3 {
+  font-size: 20px;
   color: var(--teal);
 }
-.chart dt {
-  font-size: 14px;
-  font-weight: 700;
+.works article:first-child h3 {
+  font-size: 24px;
 }
-.chart dt:nth-of-type(1) {
+/* 카드 전체를 누를 수 있게 */
+.works h3 a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r3);
+}
+.works h3 a:focus-visible {
+  outline: 0;
+}
+.works article:has(h3 a:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.works p,
+.works dl {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.works dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 14px;
+}
+.works dt {
+  font-weight: 700;
+  color: var(--teal);
+}
+.works dt:nth-of-type(1) {
   color: var(--red);
 }
-.chart dt:nth-of-type(2) {
-  color: var(--teal);
-}
-.chart dt:nth-of-type(3) {
+.works dt:nth-of-type(3) {
   color: var(--ok);
 }
-.chart dd {
-  margin-bottom: 10px;
+.works .stack {
+  color: var(--sub);
+  font-size: 15px;
+}
+.gain {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+}
+.gain > div {
+  padding: 22px 26px 24px;
+  background: var(--soft);
+  border-radius: var(--r2);
+}
+.gain .num {
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: var(--ok);
+}
+.gain h4 {
+  margin: 4px 0;
+  font-size: 18px;
+}
+.gain p:last-child {
   font-size: 16px;
   line-height: 1.6;
 }
@@ -1319,16 +1426,28 @@ ins {
   padding: 11px 0;
   border-top: 1px solid var(--line);
 }
-@media (max-width: 780px) {
-  .chart {
+@media (max-width: 860px) {
+  .works {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
-  .chart article {
-    padding: 20px;
+  .works article:first-child {
+    grid-row: auto;
   }
-  .chart article:nth-child(n + 2) {
-    border-left: 0;
-    border-top: 1px solid var(--line);
+  .works article + article img {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (max-width: 660px) {
+  .gain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .works article > div,
+  .gain > div {
+    padding: 16px 18px 18px;
   }
 }
 /* AI 활용 */

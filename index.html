@@ -65,6 +65,12 @@
         </nav>
         <small>정해진 답으로 메뉴를 안내합니다. 실제 AI가 답하지는 않습니다.</small>
         <div class="log" id="log" role="region" aria-label="답변"></div>
+        <a class="peek" href="#cases">
+          <span class="sr">대표 작업 보기: </span>
+          <span><img src="images/gulp-template-s.jpg" width="640" height="400" alt="" />병원 템플릿</span>
+          <span><img src="images/ezmedicom-s.jpg" width="640" height="400" alt="" />기업 사이트</span>
+          <span><img src="images/yuni-wine-s.jpg" width="640" height="400" alt="" />와인 브랜드</span>
+        </a>
       </div>
       <span class="sr" id="say" role="status"></span>
     </header>
@@ -241,76 +247,61 @@
 
       <section class="view" id="cases" tabindex="-1" aria-labelledby="cases-t">
         <div class="band">
-          <h2 id="cases-t">진료 기록</h2>
-          <div class="chart">
+          <h2 id="cases-t">작업 사례</h2>
+          <div class="works">
             <article>
-              <h3>AI로 하는 병원 홈페이지 제작 준비</h3>
-              <dl>
-                <dt>증상</dt>
-                <dd>병원마다 정보를 분석하고, 문구와 이미지를 만들고, 가격표를 입력하는 일이 반복됐습니다.</dd>
-                <dt>처방</dt>
-                <dd>작업마다 AI가 따를 지침과 스킬을 만들었습니다.</dd>
-                <dt>경과</dt>
-                <dd>네 가지 일을 정해둔 기준대로 처리합니다.<br /><a href="#ai">AI와 일하는 방식 보기</a></dd>
-              </dl>
+              <img src="images/gulp-template.jpg" srcset="images/gulp-template-s.jpg 640w, images/gulp-template.jpg 1280w" sizes="(max-width: 860px) 92vw, 690px" width="1280" height="800" loading="lazy" alt="병원 홈페이지 템플릿의 데모 화면. Eight skins. One workflow. 제목 아래에 스킨 목록이 보인다." />
+              <div>
+                <h3><a href="https://biny-gilt.vercel.app/projects/gulp-template" target="_blank" rel="noopener">병원 홈페이지 제작 환경<span class="sr"> (새 창)</span></a></h3>
+                <dl>
+                  <dt>증상</dt>
+                  <dd>병원 홈페이지마다 비슷한 구조를 다시 만들었습니다.</dd>
+                  <dt>처방</dt>
+                  <dd>공통 구조와 스킨마다 다른 부분을 나눠 템플릿으로 만들었습니다.</dd>
+                  <dt>경과</dt>
+                  <dd><b>스킨 8개</b>를 한 환경에서 확인합니다.</dd>
+                </dl>
+                <p class="stack">HTML, SCSS, Gulp, Babel</p>
+              </div>
             </article>
             <article>
-              <h3>AI로 만든 팀 주간 업무 자동화</h3>
-              <dl>
-                <dt>증상</dt>
-                <dd>언제 무슨 일을 얼마나 했는지 매주 손으로 적고 계산했습니다.</dd>
-                <dt>처방</dt>
-                <dd>AI로 코드를 만들어, 업무 기록을 모으고 투입 시간을 합산하게 했습니다.</dd>
-                <dt>경과</dt>
-                <dd>30분쯤 걸리던 정리가 5분 정도로 줄었습니다.</dd>
-              </dl>
+              <img src="images/ezmedicom.jpg" srcset="images/ezmedicom-s.jpg 640w, images/ezmedicom.jpg 1280w" sizes="(max-width: 860px) 92vw, 440px" width="1280" height="800" loading="lazy" alt="헬스케어 기업 사이트의 메인 화면. 상단 메뉴 아래에 물류 창고 사진과 소개 문구가 보인다." />
+              <div>
+                <h3><a href="https://biny-gilt.vercel.app/projects/ezmedicom" target="_blank" rel="noopener">헬스케어 SCM 기업 사이트<span class="sr"> (새 창)</span></a></h3>
+                <p><b>전체 페이지 퍼블리싱.</b> 기업 소개, 사업, 솔루션, ESG, 투자 정보, 고객 지원</p>
+              </div>
             </article>
             <article>
-              <h3>
-                <a href="https://biny-gilt.vercel.app/projects/gulp-template" target="_blank" rel="noopener"
-                  >병원 홈페이지 제작 환경<span class="sr"> (새 창)</span></a
-                >
-              </h3>
-              <dl>
-                <dt>증상</dt>
-                <dd>병원 홈페이지마다 비슷한 구조를 다시 만들었습니다.</dd>
-                <dt>처방</dt>
-                <dd>공통 구조와 스킨마다 다른 부분을 나눠 Gulp 템플릿으로 만들었습니다.</dd>
-                <dt>경과</dt>
-                <dd>스킨 8개를 한 환경에서 확인합니다.</dd>
-              </dl>
-            </article>
-            <article>
-              <h3>
-                <a href="https://biny-gilt.vercel.app/projects/viewport-watch" target="_blank" rel="noopener"
-                  >Viewport Watch<span class="sr"> (새 창)</span></a
-                >
-              </h3>
-              <dl>
-                <dt>증상</dt>
-                <dd>반응형 화면을 캡처해 놓고 눈으로 비교했습니다.</dd>
-                <dt>처방</dt>
-                <dd>기준 이미지와 지금 화면을 비교하는 CLI 도구를 만들었습니다.</dd>
-                <dt>경과</dt>
-                <dd>달라진 곳을 같은 방법으로 다시 확인하고 기록합니다.</dd>
-              </dl>
+              <img src="images/yuni-wine.jpg" srcset="images/yuni-wine-s.jpg 640w, images/yuni-wine.jpg 1280w" sizes="(max-width: 860px) 92vw, 440px" width="1280" height="800" loading="lazy" alt="와인 브랜드 사이트의 메인 화면. 포도밭 풍경 위에 와인 소개 문구가 보인다." />
+              <div>
+                <h3><a href="https://biny-gilt.vercel.app/projects/yuni-wine" target="_blank" rel="noopener">와인 브랜드 사이트<span class="sr"> (새 창)</span></a></h3>
+                <p><b>전체 페이지 퍼블리싱.</b> 브랜드, 와이너리, 와인 목록, 상품 상세, 구입 문의</p>
+              </div>
             </article>
           </div>
-          <h3 class="etc">다른 작업</h3>
+          <h3 class="etc">AI로 바꾼 일</h3>
+          <div class="gain">
+            <div>
+              <p class="num">약 30분 → 5분</p>
+              <h4>팀 주간 업무 정리</h4>
+              <p>매주 손으로 적고 계산하던 일입니다. AI로 만든 코드가 업무 기록을 모으고 투입 시간을 합산합니다.</p>
+            </div>
+            <div>
+              <p class="num">작업 지침 4가지</p>
+              <h4>병원 홈페이지 제작 준비</h4>
+              <p>정보 분석, 문구, 이미지, 비급여 가격표를 정해둔 기준대로 처리합니다. <a href="#ai">AI와 일하는 방식 보기</a></p>
+            </div>
+          </div>
+          <h3 class="etc">개인 프로젝트로 만든 도구</h3>
           <ul class="list">
             <li>
-              <a href="https://biny-gilt.vercel.app/projects/ezmedicom" target="_blank" rel="noopener"
-                ><b>헬스케어 SCM 기업 사이트</b>전체 페이지 퍼블리싱<span class="sr"> (새 창)</span></a
-              >
-            </li>
-            <li>
-              <a href="https://biny-gilt.vercel.app/projects/yuni-wine" target="_blank" rel="noopener"
-                ><b>와인 브랜드 사이트</b>전체 페이지 퍼블리싱<span class="sr"> (새 창)</span></a
+              <a href="https://biny-gilt.vercel.app/projects/viewport-watch" target="_blank" rel="noopener"
+                ><b>Viewport Watch</b>반응형 화면이 달라진 곳을 찾는 CLI<span class="sr"> (새 창)</span></a
               >
             </li>
             <li>
               <a href="https://biny-gilt.vercel.app/projects/react-cms-preview" target="_blank" rel="noopener"
-                ><b>CMS 컴포넌트 미리보기</b>React로 만든 개인 도구<span class="sr"> (새 창)</span></a
+                ><b>CMS 컴포넌트 미리보기</b>React로 만든 입력과 미리보기<span class="sr"> (새 창)</span></a
               >
             </li>
             <li>

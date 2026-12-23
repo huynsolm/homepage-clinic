@@ -8,6 +8,7 @@
 index.html          내용과 구조
 css/style.css       디자인
 js/clinic.js        진료실: 처방, 건강검진표, 심전도, 움직임 멈추기
+images/             대표 작업 화면 (-s는 작은 크기)
 js/chat.js          첫 화면 질문과 답변, 전체 화면 이동
 favicon.svg         브라우저 탭 아이콘
 ```
