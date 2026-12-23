@@ -35,44 +35,38 @@
         <button id="still" type="button"><span class="long">움직임 </span>멈추기</button>
       </div>
       <div class="desk">
-        <div class="id">
-          <h1>홈페이지 진료실</h1>
-          <p class="name">10년 이상 경력의 웹퍼블리셔 김영빈</p>
-          <p>반응형 퍼블리싱, 웹 접근성, CMS 운영, AI 업무 자동화</p>
-        </div>
-        <div class="room">
-          <p class="hello">
-            안녕하세요. 병원, 기업, 와인 브랜드 홈페이지를 만들고 운영해요. 반복되는 일은 AI에 맡기고, 나온 결과는 제가
-            다시 확인해요. 무엇부터 보여드릴까요?
-          </p>
-          <nav class="chips" id="chips" aria-label="질문으로 이동">
-            <a href="#contact" data-id="summary">30초로 요약해 주세요</a><a href="#clinic">아픈 홈페이지를 고쳐볼래요</a
-            ><a href="#ai">AI는 어떻게 쓰세요?</a><a href="#cases">작업 사례를 보여주세요</a
-            ><a href="#about">어떤 일을 하세요?</a><a href="#contact">경력과 연락처가 궁금해요</a>
-          </nav>
-          <form class="ask" id="form">
-            <label class="sr" for="ask">질문 입력</label
-            ><input id="ask" autocomplete="off" maxlength="80" placeholder="질문을 직접 입력하세요" /><button
-              aria-label="보내기"
+        <h1>홈페이지 진료실</h1>
+        <p class="name">10년 이상 경력의 웹퍼블리셔 김영빈</p>
+        <p class="hello">
+          병원, 기업, 와인 브랜드 홈페이지를 만들고 운영해요. 반복되는 일은 AI에 맡기고, 나온 결과는 제가 다시 확인해요.
+        </p>
+        <form class="ask" id="form">
+          <label class="sr" for="ask">질문 입력</label
+          ><input id="ask" autocomplete="off" maxlength="80" placeholder="어디가 궁금해서 오셨어요?" /><button
+            aria-label="보내기"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 17V3M4 9l6-6 6 6" />
-              </svg>
-            </button>
-          </form>
-          <small>정해진 답으로 메뉴를 안내합니다. 실제 AI가 답하지는 않습니다.</small>
-          <div class="log" id="log" role="region" aria-label="답변"></div>
-        </div>
+              <path d="M10 17V3M4 9l6-6 6 6" />
+            </svg>
+          </button>
+        </form>
+        <nav class="chips" id="chips" aria-label="질문으로 이동">
+          <a href="#contact" data-id="summary">30초로 요약해 주세요</a><a href="#clinic">아픈 홈페이지를 고쳐볼래요</a
+          ><a href="#ai">AI는 어떻게 쓰세요?</a><a href="#cases">작업 사례를 보여주세요</a
+          ><a href="#about">어떤 일을 하세요?</a><a href="#contact">경력과 연락처가 궁금해요</a>
+        </nav>
+        <small>정해진 답으로 메뉴를 안내합니다. 실제 AI가 답하지는 않습니다.</small>
+        <div class="log" id="log" role="region" aria-label="답변"></div>
       </div>
       <span class="sr" id="say" role="status"></span>
     </header>

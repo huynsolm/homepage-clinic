@@ -900,7 +900,7 @@ h2 {
   background: var(--card);
   border-top: 1px solid var(--line);
 }
-/* 첫 화면: 왼쪽 소개, 오른쪽 접수창. 답변은 아래로만 늘어나 버튼 위치가 바뀌지 않음 */
+/* 첫 화면: 가운데 입력창과 추천 질문. 답변은 아래로만 늘어나 버튼 위치가 바뀌지 않음 */
 .chat {
   padding: 16px max(5vw, 20px, calc((100vw - 1160px) / 2)) 24px;
 }
@@ -950,67 +950,90 @@ h2 {
   font-size: 15px;
 }
 .desk {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
-  gap: 28px clamp(32px, 6vw, 88px);
-  align-items: start;
-  padding-top: clamp(20px, 9vh, 96px);
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-top: clamp(20px, 11vh, 120px);
 }
-.id {
-  padding-top: clamp(0px, 7vh, 72px);
+.chat h1,
+.name,
+.hello,
+.desk small {
+  text-align: center;
 }
 .chat h1 {
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(36px, 5vw, 60px);
   font-weight: 800;
   line-height: 1.2;
   color: var(--teal);
 }
-.id .name {
-  margin-top: 20px;
-  font-size: clamp(18px, 2vw, 23px);
+.name {
+  margin-top: 12px;
+  font-size: clamp(18px, 2vw, 22px);
   font-weight: 600;
   line-height: 1.45;
 }
-.id .name + p {
-  margin-top: 8px;
-  color: var(--sub);
-}
-.room {
-  padding: 26px 28px 22px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--teal);
-  border-radius: var(--r1);
-}
 .hello {
+  margin-top: 10px;
+  color: var(--sub);
+  text-wrap: balance;
+}
+.ask {
+  margin-top: 32px;
+  padding: 7px 7px 7px 24px;
+  background: var(--card);
+  border: 1px solid var(--sub);
+  border-radius: 32px;
+  box-shadow: 0 8px 28px rgb(7 59 60/8%);
+}
+.ask:focus-within {
+  border-color: var(--ok);
+  box-shadow: 0 0 0 2px var(--ok);
+}
+.ask input {
+  height: 48px;
   font-size: 18px;
-  line-height: 1.7;
+}
+.ask button {
+  width: 48px;
+  height: 48px;
+  background: var(--teal);
+  border-color: var(--teal);
+  border-radius: 50%;
+  color: var(--on);
+}
+.ask button:hover {
+  background: var(--ok);
+  border-color: var(--ok);
 }
 .chips {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
 }
 .chips a {
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 46px;
-  padding: 8px 14px;
+  padding: 8px 20px;
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 24px;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
+  text-align: center;
   text-decoration: none;
   transition:
     background 0.18s,
     border-color 0.18s;
 }
-.chips a:nth-child(2),
-.chips a:nth-child(3) {
+.chips a:hover {
+  border-color: var(--teal);
   background: var(--soft);
-  border-color: var(--soft);
 }
 .chips a:nth-child(1),
 .chips a.now {
@@ -1018,38 +1041,20 @@ h2 {
   border-color: var(--teal);
   color: var(--on);
 }
-.chips a:hover {
-  border-color: var(--teal);
-}
 .chips a:nth-child(1):hover {
   background: var(--ok);
   border-color: var(--ok);
 }
-.ask {
-  margin-top: 14px;
-  padding: 4px 4px 4px 14px;
-  border: 1px solid var(--sub);
-  border-radius: 4px;
-}
-.ask:focus-within {
-  border-color: var(--ok);
-  box-shadow: 0 0 0 2px var(--ok);
-}
-.ask button {
-  background: var(--teal);
-  border-color: var(--teal);
-  border-radius: 2px;
-  color: var(--on);
-}
-.ask button:hover {
-  background: var(--ok);
-  border-color: var(--ok);
-}
-.room small {
+.desk small {
   display: block;
-  margin-top: 10px;
+  margin-top: 16px;
   font-size: 14px;
   color: var(--sub);
+}
+/* 대화: 질문은 오른쪽 말풍선, 답변은 왼쪽 본문 */
+.log {
+  display: flex;
+  flex-direction: column;
 }
 .log p {
   scroll-margin-bottom: 28px;
@@ -1058,38 +1063,27 @@ h2 {
   display: none;
 }
 .log .me {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-weight: 700;
-  color: var(--teal);
+  align-self: flex-end;
+  max-width: 85%;
+  margin-top: 20px;
+  padding: 9px 18px;
+  border-radius: 20px 20px 4px 20px;
+  background: var(--soft);
+  font-weight: 600;
 }
 .log .ai {
-  margin-top: 2px;
+  margin-top: 12px;
 }
 .log .card {
-  margin-top: 8px;
+  margin-top: 10px;
+  padding: 18px 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
   font-size: 16px;
 }
 .card b {
   color: var(--teal);
-}
-@media (max-width: 860px) {
-  .desk {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-top: 20px;
-  }
-  .id {
-    padding-top: 0;
-  }
-  .id .name {
-    margin-top: 8px;
-  }
-  .id .name + p {
-    margin-top: 2px;
-    font-size: 15px;
-  }
 }
 @media (max-width: 560px) {
   .tools {
@@ -1109,19 +1103,32 @@ h2 {
     width: 80px;
     height: 24px;
   }
-  .room {
-    padding: 18px 16px 16px;
+  .name {
+    margin-top: 6px;
   }
   .hello {
     font-size: 16px;
+    line-height: 1.6;
+  }
+  .ask {
+    margin-top: 20px;
+    padding: 4px 4px 4px 18px;
+  }
+  .ask input {
+    font-size: 17px;
   }
   .chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     margin-top: 14px;
-    gap: 6px;
   }
   .chips a {
     padding: 6px 10px;
     font-size: 15px;
+  }
+  .log .card {
+    padding: 16px;
   }
 }
 @media (max-width: 380px) {
@@ -1146,17 +1153,13 @@ h2 {
     width: 68px;
   }
   .desk {
-    gap: 12px;
     padding-top: 12px;
-  }
-  .room {
-    padding: 12px;
   }
   .hello {
     line-height: 1.5;
   }
-  .chips {
-    margin-top: 10px;
+  .ask {
+    margin-top: 14px;
   }
   .chips a {
     padding-inline: 6px;
