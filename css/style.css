@@ -1125,6 +1125,12 @@ h2 {
   }
 }
 @media (max-width: 380px) {
+  #dock .btn,
+  #dock button {
+    padding: 0 9px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
   .tools,
   .tools nav {
     gap: 8px;
@@ -1387,6 +1393,9 @@ ins {
   line-height: 1.4;
   color: var(--teal);
   cursor: pointer;
+}
+.rules[open] summary {
+  border-radius: var(--r2) var(--r2) 0 0;
 }
 .rules summary::-webkit-details-marker {
   display: none;
