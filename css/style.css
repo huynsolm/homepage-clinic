@@ -1299,7 +1299,42 @@ ins {
   line-height: 1.4;
   color: #fff;
 }
-/* 작업 사례: 왼쪽에 대표작 하나, 오른쪽에 둘 */
+/* 작업 사례: 규모를 먼저 숫자로 */
+.sum {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+.sum li {
+  color: var(--sub);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sum b {
+  display: block;
+  color: var(--teal);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.jobs li {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.jobs b {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+}
+/* 왼쪽에 대표작 하나, 오른쪽에 둘 */
 .works {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -1441,6 +1476,14 @@ ins {
   }
 }
 @media (max-width: 660px) {
+  .sum {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .jobs li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
   .gain {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
