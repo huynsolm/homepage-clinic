@@ -1723,14 +1723,19 @@ ins {
     transition: none !important;
   }
 }
-/* 개발 포트폴리오로 가는 링크. 두 사이트가 같은 점선 테두리를 씀 */
+/* 포트폴리오 사이트(실무 작업, 전체 프로젝트)로 가는 링크 */
+.sisters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
 .sister {
   display: flex;
-  width: fit-content;
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  margin: 20px auto 0;
   padding: 0 16px;
   border: 1px dashed var(--teal);
   color: var(--teal);
